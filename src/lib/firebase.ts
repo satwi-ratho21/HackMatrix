@@ -14,39 +14,10 @@ const firebaseConfig = {
 
 export const app: FirebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
-let authInstance: Auth | null = null;
-export function getAuthInstance(): Auth {
-  if (!authInstance) {
-    authInstance = getAuth(app);
-  }
-  return authInstance;
-}
-
-export const auth: Auth = new Proxy({} as Auth, {
-  get(_target, prop, receiver) {
-    const instance = getAuthInstance();
-    const value = Reflect.get(instance, prop, receiver);
-    return typeof value === 'function' ? value.bind(instance) : value;
-  }
-});
-
-let dbInstance: Firestore | null = null;
-export function getDbInstance(): Firestore {
-  if (!dbInstance) {
-    dbInstance = firebaseConfigJson.firestoreDatabaseId
-      ? getFirestore(app, firebaseConfigJson.firestoreDatabaseId)
-      : getFirestore(app);
-  }
-  return dbInstance;
-}
-
-export const db: Firestore = new Proxy({} as Firestore, {
-  get(_target, prop, receiver) {
-    const instance = getDbInstance();
-    const value = Reflect.get(instance, prop, receiver);
-    return typeof value === 'function' ? value.bind(instance) : value;
-  }
-});
+export const auth: Auth = getAuth(app);
+export const db: Firestore = firebaseConfigJson.firestoreDatabaseId
+  ? getFirestore(app, firebaseConfigJson.firestoreDatabaseId)
+  : getFirestore(app);
 
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -78,16 +49,15 @@ export interface FirestoreErrorInfo {
 }
 
 export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null): never {
-  const currentAuth = getAuthInstance();
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
-      userId: currentAuth.currentUser?.uid,
-      email: currentAuth.currentUser?.email,
-      emailVerified: currentAuth.currentUser?.emailVerified,
-      isAnonymous: currentAuth.currentUser?.isAnonymous,
-      tenantId: currentAuth.currentUser?.tenantId,
-      providerInfo: currentAuth.currentUser?.providerData?.map(provider => ({
+      userId: auth.currentUser?.uid,
+      email: auth.currentUser?.email,
+      emailVerified: auth.currentUser?.emailVerified,
+      isAnonymous: auth.currentUser?.isAnonymous,
+      tenantId: auth.currentUser?.tenantId,
+      providerInfo: auth.currentUser?.providerData?.map(provider => ({
         providerId: provider.providerId,
         email: provider.email,
       })) || []
