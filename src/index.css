@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Vibrant Soft Pastel Theme (Zero Pure White, Zero Dark/Black)
+   Filled with bright, cheerful, soft pastel tones (Peach, Rose, Lavender, Mint, Amber)
+   ========================================================================== */
+
+.theme-vibrant {
+  /* Soft, bright multi-tone pastel background gradient */
+  background: linear-gradient(135deg, #fef08a 0%, #fbcfe8 25%, #e0e7ff 50%, #ccfbf1 75%, #fed7aa 100%) !important;
+  color: #000000 !important;
+  min-height: 100vh;
+}
+
+/* Base text color overrides */
+.theme-vibrant body,
+.theme-vibrant #root,
+.theme-vibrant main {
+  color: #000000;
+  font-weight: 800;
+}
+
+/* 1. Transform Dark Slate, Hex Dark & Black Backgrounds into Soft Bright Pastel Glass Cards */
+.theme-vibrant .bg-slate-950,
+.theme-vibrant .bg-slate-950\/95,
+.theme-vibrant .bg-slate-950\/90,
+.theme-vibrant .bg-slate-950\/85,
+.theme-vibrant .bg-slate-950\/80,
+.theme-vibrant .bg-slate-950\/70,
+.theme-vibrant .bg-slate-950\/60,
+.theme-vibrant .bg-slate-950\/50,
+.theme-vibrant .bg-slate-900,
+.theme-vibrant .bg-slate-900\/95,
+.theme-vibrant .bg-slate-900\/90,
+.theme-vibrant .bg-slate-900\/85,
+.theme-vibrant .bg-slate-900\/80,
+.theme-vibrant .bg-slate-900\/70,
+.theme-vibrant .bg-slate-900\/60,
+.theme-vibrant .bg-slate-900\/50,
+.theme-vibrant .bg-slate-900\/40,
+.theme-vibrant .bg-slate-900\/30,
+.theme-vibrant .bg-slate-800,
+.theme-vibrant .bg-slate-800\/90,
+.theme-vibrant .bg-slate-800\/80,
+.theme-vibrant .bg-slate-800\/60,
+.theme-vibrant .bg-slate-800\/50,
+.theme-vibrant .bg-black,
+.theme-vibrant .bg-black\/90,
+.theme-vibrant .bg-black\/80,
+.theme-vibrant .bg-black\/60,
+.theme-vibrant .bg-black\/40,
+.theme-vibrant .bg-\[\#0b0f19\] {
+  background-color: rgba(254, 243, 199, 0.94) !important; /* Soft warm buttercup/amber pastel */
+  background-image: none !important;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.2), 0 8px 10px -6px rgba(99, 102, 241, 0.18) !important;
+}
+
+/* 1b. Transform Gradient Banners and Specific Dark Accents into Soft Multi-tone Pastels */
+.theme-vibrant .from-slate-950,
+.theme-vibrant .via-slate-900,
+.theme-vibrant .to-indigo-950\/70,
+.theme-vibrant .bg-gradient-to-r {
+  background: linear-gradient(135deg, rgba(254, 205, 211, 0.95) 0%, rgba(253, 230, 138, 0.95) 50%, rgba(224, 231, 255, 0.95) 100%) !important;
+}
+
+.theme-vibrant .bg-indigo-950\/40,
+.theme-vibrant .bg-purple-950\/40,
+.theme-vibrant .bg-cyan-950\/40,
+.theme-vibrant .bg-cyan-950,
+.theme-vibrant .bg-emerald-950\/20 {
+  background-color: rgba(244, 114, 182, 0.28) !important;
+}
+
+/* Footer Container and Buttons in Vibrant Mode */
+.theme-vibrant footer {
+  background-color: rgba(253, 230, 138, 0.9) !important;
+  color: #000000 !important;
+  border-top-color: rgba(236, 72, 153, 0.4) !important;
+  font-weight: 800;
+}
+
+.theme-vibrant footer button,
+.theme-vibrant footer a {
+  background-color: rgba(251, 207, 232, 0.95) !important;
+  color: #000000 !important;
+  border-color: rgba(219, 39, 119, 0.5) !important;
+  font-weight: 800 !important;
+}
+
+.theme-vibrant footer button:hover,
+.theme-vibrant footer a:hover {
+  background-color: rgba(244, 114, 182, 0.45) !important;
+  color: #000000 !important;
+}
+
+/* 2. Transform Pure White & Off-White Backgrounds into Soft Pastel Pink / Lavender */
+.theme-vibrant .bg-white,
+.theme-vibrant .bg-white\/95,
+.theme-vibrant .bg-white\/90,
+.theme-vibrant .bg-white\/80,
+.theme-vibrant .bg-white\/70,
+.theme-vibrant .bg-white\/50,
+.theme-vibrant .bg-white\/20,
+.theme-vibrant .bg-white\/10,
+.theme-vibrant .bg-white\/5,
+.theme-vibrant .bg-slate-100,
+.theme-vibrant .bg-slate-200 {
+  background-color: rgba(251, 207, 232, 0.85) !important; /* Soft candy rose pastel */
+}
+
+/* 3. Text Transformations: High-contrast Bold Black Colors */
+.theme-vibrant p,
+.theme-vibrant span,
+.theme-vibrant div,
+.theme-vibrant h1,
+.theme-vibrant h2,
+.theme-vibrant h3,
+.theme-vibrant h4,
+.theme-vibrant h5,
+.theme-vibrant h6,
+.theme-vibrant strong,
+.theme-vibrant a,
+.theme-vibrant button,
+.theme-vibrant label {
+  font-weight: 800;
+  color: #000000;
+}
+
+.theme-vibrant .font-light,
+.theme-vibrant .font-normal,
+.theme-vibrant .font-medium,
+.theme-vibrant .font-semibold {
+  font-weight: 800 !important;
+}
+
+.theme-vibrant .text-white,
+.theme-vibrant .text-slate-100,
+.theme-vibrant .text-slate-200,
+.theme-vibrant .text-zinc-100,
+.theme-vibrant .text-gray-100,
+.theme-vibrant .text-slate-300,
+.theme-vibrant .text-slate-400,
+.theme-vibrant .text-zinc-300,
+.theme-vibrant .text-gray-300,
+.theme-vibrant .text-slate-500,
+.theme-vibrant .text-slate-600,
+.theme-vibrant .text-zinc-400,
+.theme-vibrant .text-gray-400 {
+  color: #000000 !important; /* Pure bold black */
+}
+
+/* High-contrast color accents for badges, metric values & highlights */
+.theme-vibrant .text-emerald-400,
+.theme-vibrant .text-emerald-300,
+.theme-vibrant .text-emerald-500 {
+  color: #047857 !important; /* Rich emerald green - bold */
+}
+
+.theme-vibrant .text-cyan-400,
+.theme-vibrant .text-cyan-300,
+.theme-vibrant .text-cyan-500 {
+  color: #0284c7 !important; /* Deep royal cyan - bold */
+}
+
+.theme-vibrant .text-blue-400,
+.theme-vibrant .text-blue-300,
+.theme-vibrant .text-blue-500 {
+  color: #1d4ed8 !important; /* Rich vivid blue - bold */
+}
+
+.theme-vibrant .text-indigo-400,
+.theme-vibrant .text-indigo-300,
+.theme-vibrant .text-indigo-500 {
+  color: #4338ca !important; /* Deep indigo - bold */
+}
+
+.theme-vibrant .text-amber-400,
+.theme-vibrant .text-amber-300,
+.theme-vibrant .text-amber-500 {
+  color: #b45309 !important; /* Warm rich cinnamon amber - bold */
+}
+
+.theme-vibrant .text-purple-400,
+.theme-vibrant .text-purple-300,
+.theme-vibrant .text-purple-500 {
+  color: #6b21a8 !important; /* Deep vibrant purple - bold */
+}
+
+.theme-vibrant .text-rose-400,
+.theme-vibrant .text-rose-300,
+.theme-vibrant .text-rose-500 {
+  color: #be123c !important; /* Rich crimson rose - bold */
+}
+
+/* 4. Borders & Dividers in Vibrant Theme */
+.theme-vibrant .border-slate-800,
+.theme-vibrant .border-slate-800\/80,
+.theme-vibrant .border-slate-800\/90,
+.theme-vibrant .border-slate-800\/50,
+.theme-vibrant .border-slate-700,
+.theme-vibrant .border-slate-700\/80,
+.theme-vibrant .border-slate-700\/50,
+.theme-vibrant .border-slate-600,
+.theme-vibrant .border-white\/10,
+.theme-vibrant .border-white\/20,
+.theme-vibrant .border-white\/30,
+.theme-vibrant .border-black\/10 {
+  border-color: rgba(219, 39, 119, 0.45) !important; /* Clear vibrant pink border */
+}
+
+/* 5. Input Fields, Textareas, Selects */
+.theme-vibrant input,
+.theme-vibrant textarea,
+.theme-vibrant select {
+  background-color: rgba(253, 230, 138, 0.98) !important; /* Soft sunny pastel */
+  color: #1e1b4b !important;
+  border-color: rgba(217, 119, 6, 0.6) !important;
+  font-weight: 700 !important;
+}
+
+.theme-vibrant input::placeholder,
+.theme-vibrant textarea::placeholder {
+  color: #831843 !important;
+  opacity: 0.85;
+  font-weight: 600 !important;
+}
+
+/* 6. Buttons & Interactive Controls */
+.theme-vibrant .hover\:bg-slate-800:hover,
+.theme-vibrant .hover\:bg-slate-800\/60:hover,
+.theme-vibrant .hover\:bg-slate-800\/80:hover,
+.theme-vibrant .hover\:bg-slate-900:hover {
+  background-color: rgba(244, 114, 182, 0.4) !important; /* Soft vibrant rose fill on hover */
+  color: #1e1b4b !important;
+}
+
+.theme-vibrant .hover\:text-white:hover {
+  color: #312e81 !important;
+}
+
+/* 7. Accent Pill & Badge Backgrounds */
+.theme-vibrant .bg-cyan-500\/10,
+.theme-vibrant .bg-blue-500\/10,
+.theme-vibrant .bg-indigo-500\/10,
+.theme-vibrant .bg-purple-500\/10,
+.theme-vibrant .bg-emerald-500\/10,
+.theme-vibrant .bg-amber-500\/10 {
+  background-color: rgba(251, 207, 232, 0.8) !important;
+  border-color: rgba(219, 39, 119, 0.45) !important;
+  font-weight: 700 !important;
+}
+
+.theme-vibrant .border-cyan-500\/20,
+.theme-vibrant .border-blue-500\/20,
+.theme-vibrant .border-indigo-500\/20,
+.theme-vibrant .border-emerald-500\/20,
+.theme-vibrant .border-amber-500\/20 {
+  border-color: rgba(219, 39, 119, 0.45) !important;
+}
+
+/* 8. Recharts & Chart Tooltips in Vibrant Mode */
+.theme-vibrant .recharts-polar-grid-angle line,
+.theme-vibrant .recharts-polar-grid-concentric circle,
+.theme-vibrant .recharts-cartesian-grid line {
+  stroke: rgba(219, 39, 119, 0.4) !important;
+  stroke-width: 1.5px !important;
+}
+
+.theme-vibrant .recharts-text {
+  fill: #1e1b4b !important;
+  font-weight: 700 !important;
+}
+
+.theme-vibrant .recharts-default-tooltip {
+  background-color: rgba(254, 243, 199, 0.98) !important;
+  border-color: rgba(236, 72, 153, 0.6) !important;
+  color: #1e1b4b !important;
+  box-shadow: 0 10px 20px rgba(192, 38, 211, 0.25) !important;
+  font-weight: 700 !important;
+}
+

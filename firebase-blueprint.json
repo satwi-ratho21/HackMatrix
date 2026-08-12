@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Stores authenticated user career profiles, categories, and progress",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the user"
+        },
+        "category": {
+          "type": "string",
+          "description": "Selected career category: STUDENT, GRADUATE, WORKING_PROFESSIONAL, CAREER_SWITCHER",
+          "enum": ["STUDENT", "GRADUATE", "WORKING_PROFESSIONAL", "CAREER_SWITCHER"]
+        },
+        "currentTitle": {
+          "type": "string",
+          "description": "Current status or job title"
+        },
+        "targetRole": {
+          "type": "string",
+          "description": "Target job role (e.g. AI Engineer, Full Stack Developer)"
+        },
+        "targetCompany": {
+          "type": "string",
+          "description": "Target dream company (e.g. Google, Microsoft, Startup)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of account creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last update"
+        }
+      },
+      "required": ["uid", "email", "name", "category"]
+    },
+    "resumes": {
+      "title": "Resume Metadata & Analysis",
+      "description": "Stores metadata of uploaded resume files and AI analysis benchmarks",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Resume record document ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who uploaded the resume"
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Original file name (PDF or DOCX)"
+        },
+        "fileSize": {
+          "type": "number",
+          "description": "File size in bytes"
+        },
+        "fileType": {
+          "type": "string",
+          "description": "MIME type or file extension"
+        },
+        "uploadedAt": {
+          "type": "string",
+          "description": "ISO timestamp when uploaded"
+        },
+        "targetCompany": {
+          "type": "string",
+          "description": "Target company name"
+        },
+        "targetRole": {
+          "type": "string",
+          "description": "Target job role"
+        },
+        "atsMatchScore": {
+          "type": "number",
+          "description": "ATS compatibility score percentage (0-100)"
+        },
+        "profileFit": {
+          "type": "string",
+          "description": "High level fit level string"
+        },
+        "missingKeywords": {
+          "type": "array",
+          "description": "List of keywords missing from resume"
+        },
+        "missingSkills": {
+          "type": "array",
+          "description": "List of core skills missing"
+        },
+        "resumeStrengths": {
+          "type": "array",
+          "description": "List of highlighted strengths in resume"
+        },
+        "improvementSuggestions": {
+          "type": "array",
+          "description": "List of actionable improvement recommendations"
+        }
+      },
+      "required": ["userId", "fileName", "targetCompany", "targetRole"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profile collection"
+    },
+    "/resumes/{resumeId}": {
+      "schema": "resumes",
+      "description": "User uploaded resumes and analysis metadata"
+    }
+  }
+}
